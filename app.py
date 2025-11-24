@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import joblib
 
+st.set_page_config(page_title="Bank Churn Prediction App")
+
 # Load saved model, scaler, and feature list
 model = joblib.load("svm_model.pkl")
 scaler = joblib.load("scaler.pkl")
@@ -62,4 +64,5 @@ if st.button("Predict Churn"):
         st.error("⚠ The customer is likely to EXIT the bank!")
     else:
         st.success("✅ The customer is likely to STAY with the bank.")
+
 st.caption("Created by Supraja")
